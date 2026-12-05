@@ -1,52 +1,40 @@
 # Breakpoint Trainer
 
-This repo holds the small text files that Breakpoint Trainer reads to check for updates and settings.
-It contains no code and nothing private. Every file is signed, and the trainer ignores any file whose signature doesn't match.
+This repository holds the small text files that Breakpoint Trainer reads to check for updates and settings. It contains no code and no downloads.
 
-**Don't edit these files on GitHub.** An edit made here breaks the file's signature, and the trainer ignores the file until it's signed again. Make every change with the Breakpoint Trainer control app, which validates, signs and uploads the files.
+Players don't need to do anything here. The trainer reads these files by itself.
 
-Download the trainer only from its official page. Copies from anywhere else are not official builds and won't run.
+## What the trainer does with these files
+
+- When the game starts, and then every few minutes, the trainer downloads these files over HTTPS.
+- It only downloads. It sends no information about you, your PC or your game.
+- Every file is signed by the developer. The trainer ignores any file whose signature doesn't match, so a change made by anyone else has no effect.
+- After a successful check, the trainer keeps working offline for 30 days.
 
 ## Files
 
-| File | Contents |
+| File | Purpose |
 |---|---|
-| `min-version` | First line is the oldest trainer version that may run, for example `1.0.0`. Older builds lock until the player updates. |
-| `update-reason` | One line shown on the "update required" screen. |
-| `config` | `key=value` settings, one per line. Lines starting with `#` are comments. |
-| `allowed-hashes` | One SHA-256 fingerprint per line (64 lowercase hex characters), one line for each official `version.dll`. Lines are only ever added, never removed. |
-| `signatures` | One line per file above: `<file name> <base64 signature>`. Written by the control app; never edit by hand. |
+| `min-version` | The oldest trainer version that may run. Older versions ask you to update. |
+| `update-reason` | The message shown on the "update required" screen. |
+| `config` | Settings such as the latest version, the download page and options that are temporarily turned off. |
+| `allowed-hashes` | Fingerprints (SHA-256) of every official trainer build. A build that isn't listed won't run. |
+| `signatures` | The developer's signature for each file above. |
 
-## Config keys
+## Settings in `config`
 
-| Key | Meaning |
+| Setting | Meaning |
 |---|---|
-| `disabled` | `1` turns the trainer off for every player. `0` or missing: on. |
-| `disabled-message` | Text shown while `disabled=1`. |
-| `blocked-versions` | Trainer versions that may no longer run, comma separated, for example `1.0.0, 1.0.1`. |
-| `blocked-hashes` | Fingerprints of single builds that may no longer run, comma separated. |
-| `disable-features` | Option names from `menu.ini` to turn off, comma separated, for example `One-Hit Kills, Fly / Noclip`. |
-| `latest-version` | Newest released version. Older builds show "Update available". |
-| `download-url` | Download page shown to players. Must start with `https://www.nexusmods.com/`. |
+| `disabled` | `1` turns the trainer off for everyone, for example while a game update is checked. |
+| `disabled-message` | The message shown while the trainer is turned off. |
+| `blocked-versions` | Trainer versions that may no longer run, usually because of a serious bug. |
+| `blocked-hashes` | Single builds that may no longer run. |
+| `disable-features` | Options that are turned off for now. They stay visible in the menu, marked as turned off by the developer. |
+| `latest-version` | The newest release. Older versions show "Update available". |
+| `download-url` | The official download page. |
 
-Example `config`:
+## Official downloads
 
-```
-# Breakpoint Trainer config
-disabled=0
-latest-version=1.0.0
-download-url=https://www.nexusmods.com/ghostreconbreakpoint/mods/0000
-```
+Download Breakpoint Trainer only from the official page linked in `NOT UPLOADED YET`. Copies from other sites are not official builds and won't run.
 
-## How the trainer uses this repo
-
-- It downloads the files from `raw.githubusercontent.com` over HTTPS when the game starts, then every 2 minutes (every 15 seconds while checks are failing).
-- A file without a valid signature counts as missing. The trainer keeps the last signed settings it saw.
-- After a successful check, the trainer works offline for 30 days.
-- Changes reach players within a few minutes, because GitHub caches these files briefly.
-
-## Repo settings
-
-- Keep the repo public; the trainer reads it without a token.
-- Branch protection on `main`: no force pushes, no deletion.
-- Only the control app's fine-grained token (this repo only, *Contents: Read and write*, with an expiry date) writes here.
+Breakpoint Trainer is for offline and solo play only.
